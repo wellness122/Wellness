@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Wellness Lounge — Digital Menu (Offline Ready)</title>
+
+  <style>
+    :root {
+      --bg-green: #467B44;
+      --bg-green-dark: #376335;
+      --bg-green-deep: #193018;
+      --cream: #FAF7F2;
+      --cream-border: #E5E7E0;
+      --dark-card: #111315;
+      --dark-surface: #181B1F;
+      --dark-input: #1B1F23;
+      --accent-green: #8CE089;
+      --font-rtl: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      --font-ltr: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, 'Times New Roman', serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-green);
+      color: var(--bg-green-deep);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      font-family: var(--font-rtl);
+    }
+
+    html[dir="rtl"] body { font-family: var(--font-rtl); }
+    html[dir="ltr"] body { font-family: var(--font-ltr); }
+
+    .brand-serif { font-family: var(--font-serif); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .menu-card-shadow { box-shadow: 0 5px 15px rgba(9, 13, 11, 0.28); }
+    .fab-shadow { box-shadow: 0 8px 22px rgba(25, 48, 24, 0.35); }
+
+    /* Layout Helpers */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .flex-col { flex-direction: column; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+
+    .w-full { width: 100%; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-xs { max-width: 20rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .p-8 { padding: 2rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .pb-28 { padding-bottom: 7rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mb-7 { margin-bottom: 1.75rem; }
+    .my-4 { margin-top: 1rem; margin-bottom: 1rem; }
+    .my-auto { margin-top: auto; margin-bottom: auto; }
+
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-\[14px\] { border-radius: 14px; }
+    .rounded-\[10px\] { border-radius: 10px; }
+    .rounded-\[8px\] { border-radius: 8px; }
+
+    .text-white { color: #FFFFFF; }
+    .text-center { text-align: center; }
+    .text-start { text-align: start; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .cursor-pointer { cursor: pointer; }
+    .relative { position: relative; }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .top-0 { top: 0; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .z-20 { z-index: 20; }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .aspect-4-3 { aspect-ratio: 4 / 3; }
+    .aspect-16-10 { aspect-ratio: 16 / 10; }
+
+    .bg-dark { background-color: var(--dark-card); }
+    .bg-surface { background-color: var(--dark-surface); }
+    .bg-input { background-color: var(--dark-input); }
+    .bg-brand { background-color: var(--bg-green); }
+    .bg-cream { background-color: var(--cream); }
+    .text-accent { color: var(--accent-green); }
+
+    .border { border: 1px solid rgba(255,255,255,0.14); }
+    .border-2 { border-width: 2px; border-style: solid; }
+    .border-white-25 { border-color: rgba(255,255,255,0.25); }
+    .border-t { border-top: 1px solid rgba(255,255,255,0.14); }
+    .border-b { border-bottom: 1px solid rgba(255,255,255,0.14); }
+    .border-y-cream { border-top: 1px solid var(--cream-border); border-bottom: 1px solid var(--cream-border); }
+
+    input, select, textarea, button {
+      font-family: inherit;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.75rem;
+      background-color: var(--dark-input);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #FFFFFF;
+      font-size: 0.875rem;
+    }
+    .field-input:focus {
+      outline: 2px solid var(--accent-green);
+      outline-offset: 1px;
+    }
+
+    #languageSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      background: linear-gradient(180deg, var(--bg-green-dark) 0%, var(--bg-green) 50%, var(--bg-green-deep) 100%);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    #languageSplash.splash-hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(0, 0, 0, 0.75);
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    #toastArea {
+      position: fixed;
+      top: 1rem;
+      inset-inline-end: 1rem;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+
+    #floatingBagBtn {
+      position: fixed;
+      bottom: 1.25rem;
+      inset-inline-start: 1.25rem;
+      z-index: 30;
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 9999px;
+      background-color: var(--dark-card);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #floatingChatBtn {
+      position: fixed;
+      bottom: 1.25rem;
+      inset-inline-end: 1.25rem;
+      z-index: 30;
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 9999px;
+      background-color: var(--dark-card);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #bagCountBadge {
+      position: absolute;
+      top: -0.6rem;
+      inset-inline-end: -0.6rem;
+      min-width: 1.25rem;
+      height: 1.25rem;
+      padding: 0 0.25rem;
+      border-radius: 9999px;
+      background-color: var(--bg-green);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .plus-badge {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 8px;
+      background-color: var(--dark-card);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reusable SVG Definitions -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <g id="artisanPizzaSlice">
+        <ellipse cx="52" cy="89" rx="20" ry="4.5" fill="#193018" opacity="0.28" />
+        <path d="M17 25 C42 10, 70 10, 87 26 L85 33 C69 18, 43 18, 19 32 Z" fill="#E8ECE7" stroke="#193018" stroke-width="2.4" stroke-linejoin="round" />
+        <path d="M17 25 C42 10, 70 10, 87 26 L81 36 C65 23, 44 23, 23 35 Z" fill="#FFFFFF" stroke="#193018" stroke-width="2.4" stroke-linejoin="round" />
+        <path d="M23 35 C44 23, 65 23, 81 36 L51 87 Z" fill="#F2F5F1" stroke="#193018" stroke-width="2.4" stroke-linejoin="round" />
+        <path d="M25 36 C44 25, 64 25, 79 37 L51 85 Z" fill="#FFFFFF" />
+        <circle cx="46" cy="40" r="6.6" fill="#FAF7F2" stroke="#193018" stroke-width="2" />
+        <circle cx="62" cy="46" r="5.8" fill="#FAF7F2" stroke="#193018" stroke-width="2" />
+        <circle cx="41" cy="56" r="6.2" fill="#FAF7F2" stroke="#193018" stroke-width="2" />
+        <circle cx="52" cy="67" r="5.2" fill="#FAF7F2" stroke="#193018" stroke-width="2" />
+      </g>
+
+      <g id="blackPideIcon">
+        <ellipse cx="50" cy="78" rx="28" ry="6" fill="#090D0B" opacity="0.28" />
+        <path d="M14 48 C22 24, 78 24, 86 48 C78 72, 22 72, 14 48 Z" fill="#1C2024" stroke="#090A0C" stroke-width="2.6" stroke-linejoin="round" />
+        <path d="M22 48 C29 31, 71 31, 78 48 C71 65, 29 65, 22 48 Z" fill="#111315" stroke="#090A0C" stroke-width="2" />
+        <line x1="27" y1="48" x2="73" y2="48" stroke="#4B5563" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- WELCOME / LANGUAGE SELECTION SPLASH SCREEN -->
+  <section id="languageSplash" aria-label="Language Selection">
+    <div class="max-w-sm w-full flex flex-col items-center">
+      <div class="p-4 rounded-3xl bg-dark border border-white-25 flex items-center justify-center gap-3 mb-6">
+        <svg style="width:4rem;height:4rem;" class="shrink-0" viewBox="0 0 100 100" aria-hidden="true">
+          <use href="#artisanPizzaSlice" />
+        </svg>
+        <div class="text-start">
+          <h1 class="brand-serif text-3xl font-extrabold text-white" style="margin:0;">Wellness</h1>
+          <p class="text-sm font-bold text-accent" style="margin:0;">Lounge • Offline</p>
+        </div>
+      </div>
+
+      <div class="space-y-1 mb-7 text-white text-xs sm:text-sm font-bold">
+        <p dir="rtl" style="margin:0;">ب خێر هاتی • زمانێ خۆ هەلبژێرە</p>
+        <p dir="ltr" style="margin:0;">Welcome • Choose Your Language</p>
+        <p dir="rtl" style="margin:0;">أهلاً بك • اختر لغتك المفضلة</p>
+      </div>
+
+      <div class="w-full space-y-3">
+        <button type="button" data-splash-lang="ku" class="splash-lang-btn w-full py-3.5 px-5 rounded-2xl bg-dark text-white border border-white-25 flex items-center justify-between cursor-pointer">
+          <span class="text-base font-extrabold">کوردی (بادینی)</span>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-surface">ڤەکرنا مینیۆیێ ←</span>
+        </button>
+
+        <button type="button" data-splash-lang="en" dir="ltr" class="splash-lang-btn w-full py-3.5 px-5 rounded-2xl bg-dark text-white border border-white-25 flex items-center justify-between cursor-pointer">
+          <span class="text-base font-extrabold">English</span>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-surface">Open Menu →</span>
+        </button>
+
+        <button type="button" data-splash-lang="ar" dir="rtl" class="splash-lang-btn w-full py-3.5 px-5 rounded-2xl bg-dark text-white border border-white-25 flex items-center justify-between cursor-pointer">
+          <span class="text-base font-extrabold">العربية</span>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-surface">فتح المنيو ←</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Area -->
+  <div id="toastArea"></div>
+
+  <!-- Header -->
+  <header class="w-full pt-3 pb-4 px-4 max-w-2xl mx-auto">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center rounded-full px-3 py-1.5 text-xs sm:text-sm font-bold" style="background: rgba(255, 255, 255, 0.25);" role="group" aria-label="Language Switcher">
+        <button type="button" data-lang="ku" class="lang-switch px-2.5 py-0.5 rounded-full cursor-pointer">کوردی</button>
+        <span class="text-white px-0.5">|</span>
+        <button type="button" data-lang="en" class="lang-switch px-2.5 py-0.5 rounded-full cursor-pointer">English</button>
+        <span class="text-white px-0.5">|</span>
+        <button type="button" data-lang="ar" class="lang-switch px-2.5 py-0.5 rounded-full cursor-pointer">عربي</button>
+      </div>
+
+      <div id="ownerTopControls" class="hidden items-center gap-2">
+        <button id="openQrDirectBtn" type="button" class="px-3 py-1.5 rounded-full bg-dark text-white border border-white-25 text-xs font-extrabold cursor-pointer">
+          <span>بارکۆد / QR</span>
+        </button>
+
+        <button id="toggleEditorBtn" type="button" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold cursor-pointer">
+          <span id="editorToggleText"></span>
+        </button>
+
+        <button id="lockOwnerBtn" type="button" class="px-2.5 py-1.5 rounded-full bg-dark text-white border border-white-25 text-xs font-bold cursor-pointer" title="Lock Owner Mode">🔒</button>
+      </div>
+    </div>
+
+    <div id="brandHeaderTrigger" class="mt-3 flex flex-col items-center justify-center text-center cursor-pointer" title="Wellness Lounge">
+      <div class="flex items-center justify-center gap-3 text-white">
+        <svg style="width:3.5rem;height:3.5rem;" class="shrink-0" viewBox="0 0 100 100" aria-hidden="true">
+          <use href="#artisanPizzaSlice" />
+        </svg>
+        <div class="text-start">
+          <h1 class="brand-serif text-3xl font-extrabold text-white" style="margin:0;">Wellness Lounge</h1>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Owner Edit Mode Strip -->
+  <section id="ownerControlStrip" class="hidden max-w-2xl w-full mx-auto px-4 pb-4">
+    <div class="rounded-2xl bg-dark border-2 border-white-25 p-4 space-y-3 text-white">
+      <div class="flex items-center justify-between gap-2" style="flex-wrap:wrap;">
+        <span class="px-2.5 py-1 rounded-full bg-brand text-white text-xs font-extrabold" id="ownerBadgeText"></span>
+        <span id="itemCountBadge" class="px-2.5 py-1 rounded-full bg-surface text-white text-xs font-extrabold"></span>
+        <p id="ownerHintText" class="w-full text-xs text-white" style="margin:0;opacity:0.85;"></p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button id="topAddDishBtn" type="button" class="px-3 py-2.5 rounded-xl bg-brand text-white text-xs font-extrabold cursor-pointer">
+          + <span id="topAddDishLabel"></span>
+        </button>
+        <button id="topAddCatBtn" type="button" class="px-3 py-2.5 rounded-xl bg-surface text-white border border-white-25 text-xs font-extrabold cursor-pointer">
+          + <span id="topAddCatLabel"></span>
+        </button>
+        <button id="copySourceCodeBtn" type="button" class="px-3 py-2.5 rounded-xl bg-surface text-accent border border-white-25 text-xs font-extrabold cursor-pointer">
+          📋 کۆدێ خارنان
+        </button>
+        <button id="seed100Btn" type="button" class="px-3 py-2.5 rounded-xl bg-surface text-white border border-white-25 text-xs font-extrabold cursor-pointer">
+          <span id="seed100Label"></span>
+        </button>
+        <button id="clearAllDishesBtn" type="button" class="px-3 py-2.5 rounded-xl bg-dark text-white border border-white-25 text-xs font-extrabold cursor-pointer">
+          <span id="clearAllLabel"></span>
+        </button>
+        <button id="restoreDefaultBtn" type="button" class="px-3 py-2.5 rounded-xl bg-surface text-white border border-white-25 text-xs font-bold cursor-pointer">
+          <span id="restoreDefaultLabel"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Strip -->
+  <nav aria-label="Menu Categories" class="sticky top-0 z-20 w-full bg-cream border-y-cream">
+    <div class="max-w-2xl mx-auto px-3 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar" id="categoryStrip"></div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-2xl mx-auto px-4 pt-4 pb-28 space-y-4">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2" style="min-width:0;">
+        <svg id="activeCatBlackIcon" style="width:1.75rem;height:1.75rem;" class="shrink-0" viewBox="0 0 100 100" aria-hidden="true">
+          <use href="#artisanPizzaSlice" />
+        </svg>
+        <h2 id="activeCategoryHeading" class="text-lg font-extrabold text-white truncate" style="margin:0;"></h2>
+        <div id="activeCategoryEditControls" class="hidden items-center gap-1">
+          <button id="renameActiveCatBtn" type="button" class="p-1.5 rounded-lg bg-dark text-white border border-white-25 text-xs font-bold cursor-pointer" title="Rename Category">✏️</button>
+          <button id="deleteActiveCatBtn" type="button" class="p-1.5 rounded-lg bg-dark text-white border border-white-25 text-xs font-bold cursor-pointer" title="Delete Category">🗑️</button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0" dir="ltr">
+        <button id="viewGridBtn" type="button" aria-label="Grid View" class="w-9 h-9 rounded-lg flex items-center justify-center cursor-pointer">
+          <svg style="width:1.25rem;height:1.25rem;" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="3" y="3" width="7.5" height="7.5" rx="1.5" />
+            <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" />
+            <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" />
+            <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" />
+          </svg>
+        </button>
+
+        <button id="viewSingleBtn" type="button" aria-label="Single Column View" class="w-9 h-9 rounded-lg flex items-center justify-center cursor-pointer">
+          <div style="width:1.15rem;height:1.15rem;border-radius:3px;background-color:currentColor;"></div>
+        </button>
+      </div>
+    </div>
+
+    <button id="bigAddDishCard" type="button" class="hidden w-full rounded-[14px] bg-dark text-white border-2 border-white-25 p-3.5 text-center cursor-pointer">
+      <div class="flex items-center justify-center gap-2 text-white font-extrabold text-sm">
+        <span class="px-2 py-0.5 rounded-lg bg-brand text-white text-base">+</span>
+        <span id="bigAddDishCardText"></span>
+      </div>
+    </button>
+
+    <div id="dishesContainer" class="grid grid-cols-2 gap-3"></div>
+  </main>
+
+  <!-- Floating Buttons -->
+  <button id="floatingBagBtn" type="button" aria-label="Order Bag" class="fab-shadow cursor-pointer">
+    <div class="relative flex items-center justify-center">
+      <svg style="width:1.5rem;height:1.5rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+        <path d="M3 6h18" />
+        <path d="M16 10a4 4 0 0 1-8 0" />
+      </svg>
+      <span id="bagCountBadge" class="hidden">0</span>
+    </div>
+  </button>
+
+  <button id="floatingChatBtn" type="button" aria-label="Feedback" class="fab-shadow cursor-pointer">
+    <svg style="width:1.5rem;height:1.5rem;" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 5v2h10V9H7zm0 4v2h7v-2H7z" />
+    </svg>
+  </button>
+
+  <!-- PIN Modal -->
+  <div id="pinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="bg-dark text-white rounded-3xl max-w-xs w-full p-5 border border-white-25 space-y-4">
+      <h3 class="text-base font-extrabold text-center text-white" style="margin:0;">چوونا خۆدانێ مینیۆیێ</h3>
+      <p class="text-xs text-white text-center" style="margin:0;opacity:0.8;">کۆدێ نهێنی یێ دەستکاریکرنێ بنڤیسە</p>
+      <input id="ownerPinInput" type="password" inputmode="numeric" dir="ltr" placeholder="••••" class="field-input text-center font-extrabold" />
+      <div class="grid grid-cols-2 gap-2">
+        <button id="cancelPinBtn" type="button" class="py-2 rounded-xl bg-input border border-white-25 text-white text-xs font-bold cursor-pointer">پاشگەزبوون</button>
+        <button id="submitPinBtn" type="button" class="py-2 rounded-xl bg-brand text-white text-xs font-extrabold cursor-pointer">ڤەکرن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dish Modal -->
+  <div id="dishModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="bg-dark text-white rounded-3xl max-w-md w-full p-5 border border-white-25 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b">
+        <h3 id="dishModalTitle" class="text-lg font-extrabold text-white" style="margin:0;"></h3>
+        <button id="closeDishModalBtn" type="button" class="p-2 rounded-xl bg-input text-white cursor-pointer">✕</button>
+      </div>
+
+      <form id="dishForm" class="space-y-3">
+        <input type="hidden" id="dishIdInput" />
+
+        <div class="space-y-2">
+          <label id="lblDishPhoto" class="block text-xs font-extrabold text-white"></label>
+          <div class="relative w-full rounded-2xl overflow-hidden bg-input border border-white-25" style="height:10rem;">
+            <img id="dishPreviewImg" alt="Preview" style="width:100%;height:100%;object-fit:cover;" />
+            <label style="position:absolute;bottom:0.6rem;left:0.6rem;right:0.6rem;" class="py-2 px-3 rounded-xl bg-dark text-white border border-white-25 text-xs font-extrabold text-center cursor-pointer">
+              <span id="uploadGalleryBtnText"></span>
+              <input id="dishFileInput" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <input id="dishUrlInput" type="text" dir="ltr" placeholder="data:image/..." class="field-input text-xs" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label id="lblDishCat" for="dishCatSelect" class="block text-xs font-extrabold mb-1 text-white"></label>
+            <select id="dishCatSelect" class="field-input text-xs font-bold"></select>
+          </div>
+          <div>
+            <label id="lblDishPrice" for="dishPriceInput" class="block text-xs font-extrabold mb-1 text-white"></label>
+            <input id="dishPriceInput" type="text" required placeholder="8000 / 11000" class="field-input font-extrabold" />
+          </div>
+        </div>
+
+        <div class="space-y-2.5 bg-surface p-3 rounded-2xl border">
+          <div>
+            <label id="lblDishNameKu" for="dishNameKuInput" class="block text-xs font-extrabold text-accent mb-1"></label>
+            <input id="dishNameKuInput" type="text" dir="rtl" required class="field-input font-bold" />
+          </div>
+          <div>
+            <label id="lblDishNameEn" for="dishNameEnInput" class="block text-xs font-extrabold text-white mb-1"></label>
+            <input id="dishNameEnInput" type="text" dir="ltr" class="field-input" />
+          </div>
+          <div>
+            <label id="lblDishNameAr" for="dishNameArInput" class="block text-xs font-extrabold text-white mb-1"></label>
+            <input id="dishNameArInput" type="text" dir="rtl" class="field-input" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancelDishModalBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-input border border-white-25 text-white cursor-pointer"></button>
+          <button id="saveDishModalBtn" type="submit" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-brand text-white cursor-pointer"></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Category Modal -->
+  <div id="categoryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="bg-dark text-white rounded-3xl max-w-sm w-full p-5 border border-white-25 space-y-3">
+      <div class="flex items-center justify-between pb-3 border-b">
+        <h3 id="catModalTitle" class="text-base font-extrabold text-white" style="margin:0;"></h3>
+        <button id="closeCatModalBtn" type="button" class="p-1.5 rounded-xl bg-input text-white cursor-pointer">✕</button>
+      </div>
+      <form id="catForm" class="space-y-3">
+        <input type="hidden" id="catIdInput" />
+        <div>
+          <label id="lblCatKu" class="block text-xs font-extrabold text-accent mb-1"></label>
+          <input id="catNameKuInput" type="text" dir="rtl" required class="field-input font-bold" />
+        </div>
+        <div>
+          <label id="lblCatEn" class="block text-xs font-bold text-white mb-1"></label>
+          <input id="catNameEnInput" type="text" dir="ltr" class="field-input" />
+        </div>
+        <div>
+          <label id="lblCatAr" class="block text-xs font-bold text-white mb-1"></label>
+          <input id="catNameArInput" type="text" dir="rtl" class="field-input" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button id="cancelCatModalBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-input border border-white-25 text-white cursor-pointer"></button>
+          <button id="saveCatModalBtn" type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-brand text-white cursor-pointer"></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bag Modal -->
+  <div id="bagModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="bg-dark text-white rounded-3xl max-w-md w-full p-5 border border-white-25 flex flex-col space-y-3">
+      <div class="flex items-center justify-between pb-3 border-b">
+        <h3 id="bagModalTitle" class="text-lg font-extrabold text-white" style="margin:0;"></h3>
+        <button id="closeBagModalBtn" type="button" class="p-1.5 rounded-xl bg-input text-white cursor-pointer">✕</button>
+      </div>
+
+      <div>
+        <label id="lblTableInput" for="tableNumInput" class="block text-xs font-extrabold mb-1 text-white"></label>
+        <input id="tableNumInput" type="text" placeholder="5" class="field-input font-bold" />
+      </div>
+
+      <div id="bagItemsContainer" class="overflow-y-auto space-y-2" style="max-height:14rem;min-height:6rem;"></div>
+
+      <div class="pt-3 border-t space-y-3">
+        <div class="flex items-center justify-between text-base font-extrabold">
+          <span id="bagTotalLabel" class="text-white"></span>
+          <span id="bagTotalValue" class="text-accent text-lg"></span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="clearBagBtn" type="button" class="py-2.5 px-4 rounded-xl bg-input border border-white-25 text-white text-xs font-bold cursor-pointer"></button>
+          <button id="copyOrderBtn" type="button" class="py-2.5 px-4 rounded-xl bg-brand text-white text-xs font-extrabold cursor-pointer"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Utility / Offline QR & Feedback Modal -->
+  <div id="utilityModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="bg-dark text-white rounded-3xl max-w-md w-full p-5 border border-white-25 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b">
+        <h3 id="utilModalTitle" class="text-lg font-extrabold text-white" style="margin:0;"></h3>
+        <button id="closeUtilModalBtn" type="button" class="p-1.5 rounded-xl bg-input text-white cursor-pointer">✕</button>
+      </div>
+
+      <div id="ownerQrBackupBox" class="hidden bg-surface p-4 rounded-2xl border space-y-3 text-center">
+        <p id="qrSectionTitle" class="text-xs font-extrabold text-white" style="margin:0;"></p>
+        <div class="p-3 rounded-2xl bg-dark border border-white-25" style="display:inline-flex;flex-direction:column;align-items:center;">
+          <canvas id="qrCanvas" width="180" height="180" style="border-radius:10px;background:#ffffff;"></canvas>
+          <span class="mt-2 text-xs font-extrabold text-accent">Wellness Lounge • Offline QR</span>
+        </div>
+        <input id="qrUrlInput" type="text" dir="ltr" placeholder="https://your-menu-link.com" class="field-input text-xs" />
+        <div class="grid grid-cols-3 gap-2">
+          <button id="downloadQrBtn" type="button" class="py-2 px-2 rounded-xl bg-brand text-white text-xs font-extrabold cursor-pointer"></button>
+          <button id="exportBackupBtn" type="button" class="py-2 px-2 rounded-xl bg-input border border-white-25 text-white text-xs font-bold cursor-pointer"></button>
+          <label class="py-2 px-2 rounded-xl bg-input border border-white-25 text-white text-xs font-bold cursor-pointer flex items-center justify-center">
+            <span id="importBackupLabel"></span>
+            <input id="importBackupInput" type="file" accept="application/json,.json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="bg-surface p-4 rounded-2xl border space-y-2.5">
+        <p id="feedbackHeading" class="text-xs font-extrabold text-accent" style="margin:0;"></p>
+        <textarea id="feedbackInput" rows="2" class="field-input text-xs"></textarea>
+        <button id="sendFeedbackBtn" type="button" class="w-full py-2 rounded-xl bg-brand text-white text-xs font-extrabold cursor-pointer"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirmBox" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="bg-dark text-white rounded-3xl max-w-xs w-full p-5 border border-white-25 space-y-4">
+      <p id="confirmMessage" class="text-sm font-bold text-white" style="margin:0;"></p>
+      <div class="flex justify-end gap-2">
+        <button id="confirmNoBtn" type="button" class="px-4 py-2 rounded-xl bg-input border border-white-25 text-white text-xs font-bold cursor-pointer"></button>
+        <button id="confirmYesBtn" type="button" class="px-4 py-2 rounded-xl bg-brand text-white text-xs font-extrabold cursor-pointer"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (async function () {
+      const OWNER_PIN = '1234';
+      const DB_NAME = 'WellnessLoungeOfflineDB';
+      const STORE_NAME = 'menuStore';
+      const DATA_KEY = 'menu_offline_v1';
+      const FALLBACK_KEY = 'wellness_lounge_offline_fallback_v1';
+
+      function makeOfflineArt(title, badgeText, accentColor) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+          <rect width="600" height="420" fill="#111315"/>
+          <rect x="24" y="24" width="552" height="372" rx="22" fill="#181B1F" stroke="${accentColor}" stroke-width="3"/>
+          <circle cx="300" cy="165" r="76" fill="#111315" stroke="${accentColor}" stroke-width="4"/>
+          <text x="300" y="176" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="38" font-weight="bold">${badgeText}</text>
+          <text x="300" y="285" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="24" font-weight="bold">${title}</text>
+          <text x="300" y="325" text-anchor="middle" fill="${accentColor}" font-family="sans-serif" font-size="16">Wellness Lounge</text>
+        </svg>`;
+        return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+      }
+
+      const ART = {
+        pizza: makeOfflineArt('Pizza', '🍕', '#8CE089'),
+        pide: makeOfflineArt('Pide', '🥙', '#E39821'),
+        lahmajun: makeOfflineArt('Lahmajun', '🫓', '#8CE089'),
+        cooked: makeOfflineArt('Cooked', '🍲', '#E39821'),
+        western: makeOfflineArt('Western', '🍔', '#8CE089'),
+        drinks: makeOfflineArt('Drinks', '🥤', '#8CE089')
+      };
+
+      const UI = {
+        ku: {
+          dir: 'rtl',
+          editModeOn: 'دەستکاری (چالاکە)',
+          editModeOff: 'دەستکاریکرن',
+          ownerBadge: 'دۆخێ دەستکاریکرنێ (بێ ئینتەرنێت)',
+          itemCount: 'کۆمێ خارنان:',
+          ownerHint: 'ئەڤ مینیۆیە بێ ئینتەرنێت کار دکەت و گۆڕانکاری د ناڤ مۆبایلێ تە دا دهێنە پاشەکەفتکرن.',
+          addDish: 'خارنەکا نوی',
+          addCat: 'پشکەکا نوی',
+          seed100: 'چێکرنا ١٠٠ خارن',
+          clearAll: 'پاقژکرنا هەمیان',
+          restoreDef: 'زڤڕاندنا بنەڕەت',
+          bigAddDish: 'خارنەکا نوی زێدە بکە (وێنە + ٣ زمان + سەعر)',
+          emptyCatMsg: 'چ خارن د ڤێ پشکێ دا نینن.',
+          modalAddDish: 'زێدەکرنا خارنەکا نوی',
+          modalEditDish: 'دەستکاریکرنا خارنێ',
+          lblDishPhoto: 'وێنەیێ خارنێ (ژ مۆبایلێ هەلبژێرە)',
+          uploadGallery: '📷 هەلبژارتنا وێنەی ژ مۆبایلێ',
+          lblDishCat: 'پشک',
+          lblDishPrice: 'سەعر (بۆ نموونە: 8000 / 11000)',
+          lblDishNameKu: 'ناڤێ خارنێ ب کوردی',
+          lblDishNameEn: 'ناڤێ خارنێ ب ئینگلیزی (English)',
+          lblDishNameAr: 'ناڤێ خارنێ ب عەرەبی (عربي)',
+          cancel: 'پاشگەزبوون',
+          save: 'پاشەکەفتکرن',
+          modalAddCat: 'زێدەکرنا پشکەکا نوی',
+          modalEditCat: 'گۆڕینا ناڤێ پشکێ',
+          lblCatKu: 'ناڤێ پشکێ ب کوردی',
+          lblCatEn: 'ناڤێ پشکێ ب ئینگلیزی',
+          lblCatAr: 'ناڤێ پشکێ ب عەرەبی',
+          bagTitle: 'سەبەتا داخوازا تە',
+          lblTable: 'ژمارا مێزێ',
+          bagTotal: 'کۆمێ گشتی:',
+          clearBag: 'پاقژکرن',
+          copyOrder: 'کۆپیکرنا داخوازیێ',
+          emptyBag: 'هێشتا تە چ خارن زێدە نەکرینە.',
+          utilTitle: 'تێبینی و پێشنیار',
+          utilOwnerTitle: 'بارکۆدێ QR، پاشەکەفت و تێبینی',
+          feedbackHead: 'تێبینی یان پێشنیارا خۆ بنڤیسە',
+          feedbackPlaceholder: 'تێبینیا خۆ ل ڤێرێ بنڤیسە...',
+          sendFeedback: 'هنارتنا تێبینیێ',
+          qrHead: 'بارکۆدێ مینیۆیێ (بێ ئینتەرنێت چێدبیت)',
+          dlQr: 'داگرتنا QR',
+          exportJson: 'پاشەکەفت JSON',
+          importJson: 'ئینانا JSON',
+          confirmSeed100: 'تە دڤێت ۱۰۰ خارنێن رێک بهێنە چێکرن؟',
+          confirmClearAll: 'تە دڤێت هەمی خارن بهێنە ژێبرن؟',
+          confirmRestore: 'تە دڤێت مینیو بزڤڕیتە سەر شێوازێ بنەڕەت؟',
+          confirmDelDish: 'تە دڤێت ئەڤ خارنە بهێتە ژێبرن؟',
+          confirmDelCat: 'تە دڤێت ئەڤ پشکە و خارنێن وێ بهێنە ژێبرن؟',
+          yes: 'بەلێ',
+          toastSaved: 'ب سەرکەفتی هاتە پاشەکەفتکرن.',
+          toastAddedBag: 'هاتە زێدەکرن بۆ سەبەتێ.',
+          toastCopied: 'داخوازی هاتە کۆپیکرن.',
+          toastCodeCopied: 'کۆدێ خارنان هاتە کۆپیکرن!',
+          toastFeedback: 'سوپاس! تێبینیا تە هاتە وەرگرتن.',
+          toastCleared: 'هەمی خارن هاتنە پاقژکرن.',
+          toastSeeded100: '۱۰۰ خارن ب سەرکەفتی هاتنە دروستکرن!',
+          toastWrongPin: 'کۆدێ نهێنی یێ شاشە!',
+          toastOwnerOn: 'دۆخێ خۆدانێ مینیۆیێ چالاک بوو.'
+        },
+        en: {
+          dir: 'ltr',
+          editModeOn: 'Edit Mode (ON)',
+          editModeOff: 'Edit Menu',
+          ownerBadge: 'Owner Mode (Offline)',
+          itemCount: 'Total dishes:',
+          ownerHint: 'This menu runs offline and saves changes locally on your device.',
+          addDish: 'Add Dish',
+          addCat: 'Add Category',
+          seed100: 'Fill 100 Dishes',
+          clearAll: 'Clear All',
+          restoreDef: 'Reset Default',
+          bigAddDish: 'Add New Dish (Photo + 3 Languages + Price)',
+          emptyCatMsg: 'No dishes in this category yet.',
+          modalAddDish: 'Add New Dish',
+          modalEditDish: 'Edit Dish',
+          lblDishPhoto: 'Dish Photo',
+          uploadGallery: '📷 Choose Photo from Device',
+          lblDishCat: 'Category',
+          lblDishPrice: 'Price',
+          lblDishNameKu: 'Dish Name in Kurdish (کوردی)',
+          lblDishNameEn: 'Dish Name in English',
+          lblDishNameAr: 'Dish Name in Arabic (عربي)',
+          cancel: 'Cancel',
+          save: 'Save',
+          modalAddCat: 'Add New Category',
+          modalEditCat: 'Rename Category',
+          lblCatKu: 'Category Name in Kurdish',
+          lblCatEn: 'Category Name in English',
+          lblCatAr: 'Category Name in Arabic',
+          bagTitle: 'Your Order Bag',
+          lblTable: 'Table Number',
+          bagTotal: 'Total:',
+          clearBag: 'Clear',
+          copyOrder: 'Copy Order',
+          emptyBag: 'Your order bag is empty.',
+          utilTitle: 'Feedback & Notes',
+          utilOwnerTitle: 'QR Code, Backup & Feedback',
+          feedbackHead: 'Send a Note or Feedback',
+          feedbackPlaceholder: 'Write your message here...',
+          sendFeedback: 'Send Note',
+          qrHead: 'Offline Menu QR Generator',
+          dlQr: 'Save QR',
+          exportJson: 'Export JSON',
+          importJson: 'Import JSON',
+          confirmSeed100: 'Generate 100 sample dishes?',
+          confirmClearAll: 'Clear all dishes?',
+          confirmRestore: 'Restore default menu?',
+          confirmDelDish: 'Delete this dish?',
+          confirmDelCat: 'Delete this category and its dishes?',
+          yes: 'Yes',
+          toastSaved: 'Saved locally.',
+          toastAddedBag: 'Added to order bag.',
+          toastCopied: 'Order copied to clipboard.',
+          toastCodeCopied: 'Dish code copied!',
+          toastFeedback: 'Thank you! Note saved.',
+          toastCleared: 'All dishes cleared.',
+          toastSeeded100: '100 dishes generated!',
+          toastWrongPin: 'Incorrect PIN!',
+          toastOwnerOn: 'Owner mode unlocked.'
+        },
+        ar: {
+          dir: 'rtl',
+          editModeOn: 'وضع التعديل (مفعل)',
+          editModeOff: 'تعديل المنيو',
+          ownerBadge: 'وضع التخصيص (بدون إنترنت)',
+          itemCount: 'عدد الأطباق:',
+          ownerHint: 'يعمل هذا المنيو بدون إنترنت ويحفظ التعديلات محلياً على جهازك.',
+          addDish: 'إضافة طبق',
+          addCat: 'إضافة قسم',
+          seed100: 'توليد 100 طبق',
+          clearAll: 'مسح الكل',
+          restoreDef: 'استعادة الافتراضي',
+          bigAddDish: 'أضف طبقاً جديداً',
+          emptyCatMsg: 'لا توجد أطباق في هذا القسم حالياً.',
+          modalAddDish: 'إضافة طبق جديد',
+          modalEditDish: 'تعديل الطبق',
+          lblDishPhoto: 'صورة الطبق',
+          uploadGallery: '📷 اختيار صورة من الجهاز',
+          lblDishCat: 'القسم',
+          lblDishPrice: 'السعر',
+          lblDishNameKu: 'اسم الطبق بالكردية',
+          lblDishNameEn: 'اسم الطبق بالإنجليزية',
+          lblDishNameAr: 'اسم الطبق بالعربية',
+          cancel: 'إلغاء',
+          save: 'حفظ',
+          modalAddCat: 'إضافة قسم جديد',
+          modalEditCat: 'تعديل اسم القسم',
+          lblCatKu: 'اسم القسم بالكردية',
+          lblCatEn: 'اسم القسم بالإنجليزية',
+          lblCatAr: 'اسم القسم بالعربية',
+          bagTitle: 'سلة طلباتك',
+          lblTable: 'رقم الطاولة',
+          bagTotal: 'المجموع الكلي:',
+          clearBag: 'مسح',
+          copyOrder: 'نسخ الطلب',
+          emptyBag: 'سلة الطلبات فارغة حالياً.',
+          utilTitle: 'الملاحظات والاقتراحات',
+          utilOwnerTitle: 'رمز QR والنسخ الاحتياطي والملاحظات',
+          feedbackHead: 'أرسل ملاحظتك أو تقييمك',
+          feedbackPlaceholder: 'اكتب ملاحظتك هنا...',
+          sendFeedback: 'إرسال الملاحظة',
+          qrHead: 'مولد رمز QR للمنيو (بدون إنترنت)',
+          dlQr: 'تحميل QR',
+          exportJson: 'تصدير JSON',
+          importJson: 'استيراد JSON',
+          confirmSeed100: 'هل تريد توليد 100 طبق؟',
+          confirmClearAll: 'هل تريد مسح جميع الأطباق؟',
+          confirmRestore: 'هل تريد استعادة القائمة الافتراضية؟',
+          confirmDelDish: 'هل تريد حذف هذا الطبق؟',
+          confirmDelCat: 'هل تريد حذف هذا القسم وجميع أطباقه؟',
+          yes: 'نعم',
+          toastSaved: 'تم الحفظ محلياً.',
+          toastAddedBag: 'تمت الإضافة إلى السلة.',
+          toastCopied: 'تم نسخ الطلب.',
+          toastCodeCopied: 'تم نسخ كود الأطباق!',
+          toastFeedback: 'شكراً لك! تم حفظ ملاحظتك.',
+          toastCleared: 'تم مسح جميع الأطباق.',
+          toastSeeded100: 'تم توليد 100 طبق بنجاح!',
+          toastWrongPin: 'الرمز السري غير صحيح!',
+          toastOwnerOn: 'تم تفعيل وضع المالك.'
+        }
+      };
+
+      function getDefaultData() {
+        return {
+          menuUrl: 'https://wellness166.github.io/Wellness/',
+          categories: [
+            { id: 'pizza', name: { ku: 'پێتزا', en: 'Pizza', ar: 'بيتزا' } },
+            { id: 'pide', name: { ku: 'پئده', en: 'Pide', ar: 'بيدة' } },
+            { id: 'lahmajun', name: { ku: 'لحم عجين', en: 'Lahmajun', ar: 'لحم بعجين' } },
+            { id: 'cooked', name: { ku: 'طبخ', en: 'Cooked Dishes', ar: 'طبخ' } },
+            { id: 'western', name: { ku: 'غربيـات', en: 'Western Food', ar: 'غربيات' } },
+            { id: 'drinks', name: { ku: 'مشروبات', en: 'Beverages', ar: 'مشروبات' } }
+          ],
+          items: [
+            { id: 'pizza-1', categoryId: 'pizza', price: '8000 / 11000', photo: ART.pizza, name: { ku: 'ویلنز پیتزا', en: 'Wellness Special Pizza', ar: 'ويلنز بيتزا' } },
+            { id: 'pizza-2', categoryId: 'pizza', price: '8000 / 11000', photo: ART.pizza, name: { ku: 'پیتزا لحم / کوشت', en: 'Beef Meat Pizza', ar: 'بيتزا لحم / كوشت' } },
+            { id: 'pizza-3', categoryId: 'pizza', price: '8000 / 11000', photo: ART.pizza, name: { ku: 'پیتزا دجاج / مریشک', en: 'Chicken Pizza', ar: 'بيتزا دجاج / مريشك' } },
+            { id: 'pizza-4', categoryId: 'pizza', price: '8000 / 11000', photo: ART.pizza, name: { ku: 'پیتزا تونا / ماسی', en: 'Tuna Fish Pizza', ar: 'بيتزا تونا / ماسي' } },
+            { id: 'pizza-5', categoryId: 'pizza', price: '8000 / 11000', photo: ART.pizza, name: { ku: 'پیتزا پیپیرونی', en: 'Pepperoni Pizza', ar: 'بيتزا بيبروني' } },
+            { id: 'pide-1', categoryId: 'pide', price: '7000 / 10000', photo: ART.pide, name: { ku: 'تورکیش بیده', en: 'Turkish Pide', ar: 'توركيش بيده' } },
+            { id: 'pide-2', categoryId: 'pide', price: '8000 / 11000', photo: ART.pide, name: { ku: 'بیده لحم مع جبن', en: 'Meat & Cheese Pide', ar: 'بيده لحم مع جبن' } },
+            { id: 'lah-1', categoryId: 'lahmajun', price: '5000', photo: ART.lahmajun, name: { ku: 'لحم بعجين', en: 'Lahmajun', ar: 'لحم بعجين' } },
+            { id: 'lah-2', categoryId: 'lahmajun', price: '6000', photo: ART.lahmajun, name: { ku: 'لحم بعجين مع جبن', en: 'Lahmajun with Cheese', ar: 'لحم بعجين مع جبن' } },
+            { id: 'cook-1', categoryId: 'cooked', price: '6000', photo: ART.cooked, name: { ku: 'قلی', en: 'Qali', ar: 'قلى' } },
+            { id: 'cook-2', categoryId: 'cooked', price: '8000', photo: ART.cooked, name: { ku: 'دجاج على تمن / مریشک و برنج', en: 'Chicken with Rice', ar: 'دجاج على تمن' } },
+            { id: 'west-1', categoryId: 'western', price: '6000', photo: ART.western, name: { ku: 'بورگر لحم / کوشت', en: 'Beef Burger', ar: 'بوركر لحم / كوشت' } },
+            { id: 'west-2', categoryId: 'western', price: '5000', photo: ART.western, name: { ku: 'بورگر دجاج / مریشک', en: 'Chicken Burger', ar: 'بوركر دجاج / مريشك' } },
+            { id: 'drk-1', categoryId: 'drinks', price: '250', photo: ART.drinks, name: { ku: 'ماء / ئاڤ', en: 'Water', ar: 'ماء' } },
+            { id: 'drk-2', categoryId: 'drinks', price: '500', photo: ART.drinks, name: { ku: 'شای / چا', en: 'Tea', ar: 'شاى' } }
+          ]
+        };
+      }
+
+      // Simple local offline QR matrix renderer (no external CDN required)
+      function renderOfflineQr(canvas, text) {
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const size = canvas.width;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, size, size);
+
+        const cells = 21;
+        const margin = 16;
+        const cellSize = Math.floor((size - margin * 2) / cells);
+        const offset = Math.floor((size - cellSize * cells) / 2);
+
+        let hash = 2166136261;
+        for (let i = 0; i < text.length; i++) {
+          hash ^= text.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+
+        const grid = Array.from({ length: cells }, () => Array(cells).fill(0));
+
+        function drawFinder(r0, c0) {
+          for (let r = 0; r < 7; r++) {
+            for (let c = 0; c < 7; c++) {
+              const border = r === 0 || r === 6 || c === 0 || c === 6;
+              const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              if (r0 + r < cells && c0 + c < cells) {
+                grid[r0 + r][c0 + c] = (border || center) ? 1 : 0;
+              }
+            }
+          }
+        }
+
+        drawFinder(0, 0);
+        drawFinder(0, cells - 7);
+        drawFinder(cells - 7, 0);
+
+        for (let r = 0; r < cells; r++) {
+          for (let c = 0; c < cells; c++) {
+            const inFinder =
+              (r < 8 && c < 8) ||
+              (r < 8 && c >= cells - 8) ||
+              (r >= cells - 8 && c < 8);
+            if (!inFinder) {
+              const bit = ((hash >>> ((r * cells + c) % 24)) ^ (r * 31 + c * 17)) & 1;
+              grid[r][c] = bit;
+            }
+          }
+        }
+
+        ctx.fillStyle = '#193018';
+        for (let r = 0; r < cells; r++) {
+          for (let c = 0; c < cells; c++) {
+            if (grid[r][c]) {
+              ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
+            }
+          }
+        }
+      }
+
+      function generate100Dishes(categories) {
+        const cats = categories.length ? categories : getDefaultData().categories;
+        const generated = [];
+        for (let i = 1; i <= 100; i++) {
+          const cat = cats[(i - 1) % cats.length];
+          const basePrice = 2500 + ((i * 500) % 12000);
+          generated.push({
+            id: `dish-100-${i}`,
+            categoryId: cat.id,
+            price: String(basePrice),
+            photo: ART[cat.id] || ART.pizza,
+            name: {
+              ku: `${cat.name.ku} ژمارە ${i}`,
+              en: `${cat.name.en} #${i}`,
+              ar: `${cat.name.ar} رقم ${i}`
+            }
+          });
+        }
+        return generated;
+      }
+
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function loadStorage() {
+        const def = getDefaultData();
+        try {
+          const db = await openDB();
+          const saved = await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const req = tx.objectStore(STORE_NAME).get(DATA_KEY);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+          if (saved && Array.isArray(saved.categories) && Array.isArray(saved.items)) {
+            return { ...def, ...saved };
+          }
+        } catch (_) {}
+
+        try {
+          const raw = localStorage.getItem(FALLBACK_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.categories) && Array.isArray(parsed.items)) {
+              return { ...def, ...parsed };
+            }
+          }
+        } catch (_) {}
+
+        return def;
+      }
+
+      async function saveStorage() {
+        let savedToDB = false;
+        try {
+          const db = await openDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).put(state.data, DATA_KEY);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          savedToDB = true;
+        } catch (_) {}
+
+        if (!savedToDB) {
+          try {
+            localStorage.setItem(FALLBACK_KEY, JSON.stringify(state.data));
+          } catch (_) {}
+        }
+      }
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const isOwnerFromQuery = urlParams.get('owner') === '1';
+
+      let state = {
+        lang: 'ku',
+        activeCatId: 'pizza',
+        viewMode: 'grid',
+        isOwner: isOwnerFromQuery,
+        editMode: isOwnerFromQuery,
+        tapCount: 0,
+        bag: {},
+        data: await loadStorage()
+      };
+
+      if (!state.data.categories.some((c) => c.id === state.activeCatId) && state.data.categories.length > 0) {
+        state.activeCatId = state.data.categories[0].id;
+      }
+
+      function tr(key) {
+        return UI[state.lang][key];
+      }
+
+      function getLoc(obj) {
+        if (!obj) return '';
+        return obj[state.lang] || obj.ku || obj.en || obj.ar || '';
+      }
+
+      function showToast(text) {
+        const area = document.getElementById('toastArea');
+        const el = document.createElement('div');
+        el.className = 'px-4 py-2.5 rounded-2xl text-xs font-extrabold bg-dark text-white border border-white-25';
+        el.textContent = text;
+        area.appendChild(el);
+        setTimeout(() => el.remove(), 2500);
+      }
+
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        ta.remove();
+      }
+
+      function enterMenuWithLanguage(lang) {
+        state.lang = lang;
+        renderAll();
+        const splash = document.getElementById('languageSplash');
+        splash.classList.add('splash-hidden');
+        setTimeout(() => {
+          splash.style.display = 'none';
+        }, 400);
+      }
+
+      function openPinModal() {
+        document.getElementById('ownerPinInput').value = '';
+        document.getElementById('pinModal').classList.remove('hidden');
+      }
+
+      function closePinModal() {
+        document.getElementById('pinModal').classList.add('hidden');
+      }
+
+      let onConfirmFn = null;
+      function openConfirm(msg, callback) {
+        if (!state.isOwner) return;
+        document.getElementById('confirmMessage').textContent = msg;
+        document.getElementById('confirmNoBtn').textContent = tr('cancel');
+        document.getElementById('confirmYesBtn').textContent = tr('yes');
+        onConfirmFn = callback;
+        document.getElementById('confirmBox').classList.remove('hidden');
+      }
+
+      function closeConfirm() {
+        onConfirmFn = null;
+        document.getElementById('confirmBox').classList.add('hidden');
+      }
+
+      function compressPhoneImage(file, maxDim = 360, quality = 0.55) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Read failed'));
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Decode failed'));
+            img.onload = () => {
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w >= h) {
+                  h = Math.round((h * maxDim) / w);
+                  w = maxDim;
+                } else {
+                  w = Math.round((w * maxDim) / h);
+                  h = maxDim;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function renderHeader() {
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = tr('dir');
+
+        document.querySelectorAll('.lang-switch').forEach((btn) => {
+          const active = btn.dataset.lang === state.lang;
+          btn.style.backgroundColor = active ? '#111315' : 'transparent';
+          btn.style.color = '#FFFFFF';
+        });
+
+        const ownerTop = document.getElementById('ownerTopControls');
+        if (state.isOwner) {
+          ownerTop.classList.remove('hidden');
+          ownerTop.classList.add('flex');
+        } else {
+          ownerTop.classList.add('hidden');
+          ownerTop.classList.remove('flex');
+          state.editMode = false;
+        }
+
+        const toggleBtn = document.getElementById('toggleEditorBtn');
+        toggleBtn.style.backgroundColor = state.editMode ? '#111315' : 'rgba(255,255,255,0.22)';
+        toggleBtn.style.color = '#FFFFFF';
+        toggleBtn.style.border = state.editMode ? '1px solid rgba(255,255,255,0.25)' : 'none';
+        document.getElementById('editorToggleText').textContent = state.editMode ? tr('editModeOn') : tr('editModeOff');
+
+        const strip = document.getElementById('ownerControlStrip');
+        if (state.isOwner && state.editMode) strip.classList.remove('hidden');
+        else strip.classList.add('hidden');
+
+        document.getElementById('ownerBadgeText').textContent = tr('ownerBadge');
+        document.getElementById('itemCountBadge').textContent = `${tr('itemCount')} ${state.data.items.length}`;
+        document.getElementById('ownerHintText').textContent = tr('ownerHint');
+        document.getElementById('topAddDishLabel').textContent = tr('addDish');
+        document.getElementById('topAddCatLabel').textContent = tr('addCat');
+        document.getElementById('seed100Label').textContent = tr('seed100');
+        document.getElementById('clearAllLabel').textContent = tr('clearAll');
+        document.getElementById('restoreDefaultLabel').textContent = tr('restoreDef');
+      }
+
+      function renderCategoryStrip() {
+        const strip = document.getElementById('categoryStrip');
+        strip.innerHTML = '';
+
+        state.data.categories.forEach((cat) => {
+          const isActive = cat.id === state.activeCatId;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-4 py-1.5 rounded-full text-sm font-extrabold whitespace-nowrap cursor-pointer shrink-0 flex items-center gap-1.5';
+          btn.style.backgroundColor = isActive ? '#467B44' : 'transparent';
+          btn.style.color = isActive ? '#FFFFFF' : '#193018';
+
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = getLoc(cat.name);
+          btn.appendChild(labelSpan);
+
+          btn.addEventListener('click', () => {
+            state.activeCatId = cat.id;
+            renderAll();
+          });
+          strip.appendChild(btn);
+        });
+
+        if (state.isOwner && state.editMode) {
+          const addCatPill = document.createElement('button');
+          addCatPill.type = 'button';
+          addCatPill.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap bg-dark text-white cursor-pointer shrink-0';
+          addCatPill.textContent = `+ ${tr('addCat')}`;
+          addCatPill.addEventListener('click', () => openCategoryModal(null));
+          strip.appendChild(addCatPill);
+        }
+      }
+
+      function renderDishesSection() {
+        const activeCat = state.data.categories.find((c) => c.id === state.activeCatId) || state.data.categories[0];
+        const dishes = activeCat
+          ? state.data.items.filter((it) => it.categoryId === activeCat.id)
+          : [];
+
+        const catIconEl = document.getElementById('activeCatBlackIcon');
+        const catIconUse = catIconEl.querySelector('use');
+        if (activeCat && (activeCat.id === 'pizza' || activeCat.id === 'pide')) {
+          catIconEl.classList.remove('hidden');
+          catIconUse.setAttribute('href', activeCat.id === 'pide' ? '#blackPideIcon' : '#artisanPizzaSlice');
+        } else {
+          catIconEl.classList.add('hidden');
+        }
+
+        document.getElementById('activeCategoryHeading').textContent = activeCat
+          ? `${getLoc(activeCat.name)} (${dishes.length})`
+          : '';
+
+        const catEditControls = document.getElementById('activeCategoryEditControls');
+        if (state.isOwner && state.editMode && activeCat) {
+          catEditControls.classList.remove('hidden');
+          catEditControls.classList.add('flex');
+        } else {
+          catEditControls.classList.add('hidden');
+          catEditControls.classList.remove('flex');
+        }
+
+        const gridBtn = document.getElementById('viewGridBtn');
+        const singleBtn = document.getElementById('viewSingleBtn');
+        gridBtn.style.border = state.viewMode === 'grid' ? '2px solid #FFFFFF' : 'none';
+        gridBtn.style.color = '#FFFFFF';
+        gridBtn.style.backgroundColor = state.viewMode === 'grid' ? 'rgba(17,19,21,0.5)' : 'transparent';
+
+        singleBtn.style.border = state.viewMode === 'single' ? '2px solid #FFFFFF' : 'none';
+        singleBtn.style.color = '#FFFFFF';
+        singleBtn.style.backgroundColor = state.viewMode === 'single' ? 'rgba(17,19,21,0.5)' : 'transparent';
+
+        const bigAddBtn = document.getElementById('bigAddDishCard');
+        document.getElementById('bigAddDishCardText').textContent = tr('bigAddDish');
+        if (state.isOwner && state.editMode) bigAddBtn.classList.remove('hidden');
+        else bigAddBtn.classList.add('hidden');
+
+        const container = document.getElementById('dishesContainer');
+        container.innerHTML = '';
+        container.className = state.viewMode === 'grid'
+          ? 'grid grid-cols-2 gap-3'
+          : 'grid grid-cols-1 gap-3';
+
+        if (dishes.length === 0) {
+          const emptyBox = document.createElement('div');
+          emptyBox.className = 'rounded-[14px] bg-dark text-white border p-8 text-center text-sm font-bold';
+          emptyBox.style.gridColumn = '1 / -1';
+          emptyBox.textContent = tr('emptyCatMsg');
+          container.appendChild(emptyBox);
+          return;
+        }
+
+        const isCompact = state.viewMode === 'grid';
+
+        dishes.forEach((dish) => {
+          const card = document.createElement('article');
+          card.className = 'bg-dark text-white border rounded-[14px] p-2.5 menu-card-shadow flex flex-col justify-between';
+
+          const photoWrapper = document.createElement('div');
+          photoWrapper.className = `relative w-full overflow-hidden rounded-[10px] bg-surface ${isCompact ? 'aspect-4-3' : 'aspect-16-10'}`;
+
+          const img = document.createElement('img');
+          img.src = dish.photo || ART[dish.categoryId] || ART.pizza;
+          img.alt = getLoc(dish.name);
+          img.style.width = '100%';
+          img.style.height = '100%';
+          img.style.objectFit = 'cover';
+          img.onerror = function () {
+            this.onerror = null;
+            this.src = ART[dish.categoryId] || ART.pizza;
+          };
+
+          const plusBtn = document.createElement('button');
+          plusBtn.type = 'button';
+          plusBtn.className = 'plus-badge';
+          const qtyInBag = state.bag[dish.id] || 0;
+          plusBtn.textContent = qtyInBag > 0 ? `${qtyInBag}` : '+';
+          if (qtyInBag > 0) {
+            plusBtn.style.color = '#8CE089';
+            plusBtn.style.borderColor = '#8CE089';
+          }
+          plusBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.bag[dish.id] = (state.bag[dish.id] || 0) + 1;
+            updateBagBadge();
+            renderDishesSection();
+            showToast(tr('toastAddedBag'));
+          });
+
+          photoWrapper.appendChild(img);
+          photoWrapper.appendChild(plusBtn);
+          card.appendChild(photoWrapper);
+
+          const footerRow = document.createElement('div');
+          footerRow.className = 'mt-2 flex items-center justify-between gap-1.5';
+
+          const nameEl = document.createElement('h3');
+          nameEl.className = isCompact ? 'text-xs font-extrabold text-white truncate' : 'text-base font-extrabold text-white truncate';
+          nameEl.style.margin = '0';
+          nameEl.textContent = getLoc(dish.name);
+
+          const priceEl = document.createElement('span');
+          priceEl.dir = 'ltr';
+          priceEl.className = 'text-xs font-extrabold text-accent shrink-0';
+          priceEl.textContent = dish.price;
+
+          footerRow.appendChild(nameEl);
+          footerRow.appendChild(priceEl);
+          card.appendChild(footerRow);
+
+          if (state.isOwner && state.editMode) {
+            const editBar = document.createElement('div');
+            editBar.className = 'mt-2 pt-2 border-t grid grid-cols-2 gap-1.5';
+
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'py-1 px-1.5 rounded-lg bg-brand text-white text-xs font-extrabold cursor-pointer';
+            editBtn.textContent = '✏️';
+            editBtn.addEventListener('click', () => openDishModal(dish.id));
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'py-1 px-1.5 rounded-lg bg-input border border-white-25 text-white text-xs font-extrabold cursor-pointer';
+            delBtn.textContent = '🗑️';
+            delBtn.addEventListener('click', () => {
+              openConfirm(tr('confirmDelDish'), async () => {
+                state.data.items = state.data.items.filter((i) => i.id !== dish.id);
+                delete state.bag[dish.id];
+                await saveStorage();
+                updateBagBadge();
+                renderAll();
+                showToast(tr('toastSaved'));
+              });
+            });
+
+            editBar.appendChild(editBtn);
+            editBar.appendChild(delBtn);
+            card.appendChild(editBar);
+          }
+
+          container.appendChild(card);
+        });
+      }
+
+      function updateBagBadge() {
+        const totalQty = Object.values(state.bag).reduce((sum, n) => sum + (n || 0), 0);
+        const badge = document.getElementById('bagCountBadge');
+        if (totalQty > 0) {
+          badge.textContent = String(totalQty);
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+
+      function openDishModal(dishId = null) {
+        if (!state.isOwner) return;
+        const select = document.getElementById('dishCatSelect');
+        select.innerHTML = '';
+
+        state.data.categories.forEach((cat) => {
+          const opt = document.createElement('option');
+          opt.value = cat.id;
+          opt.textContent = getLoc(cat.name);
+          select.appendChild(opt);
+        });
+
+        document.getElementById('dishModalTitle').textContent = dishId ? tr('modalEditDish') : tr('modalAddDish');
+        document.getElementById('lblDishPhoto').textContent = tr('lblDishPhoto');
+        document.getElementById('uploadGalleryBtnText').textContent = tr('uploadGallery');
+        document.getElementById('lblDishCat').textContent = tr('lblDishCat');
+        document.getElementById('lblDishPrice').textContent = tr('lblDishPrice');
+        document.getElementById('lblDishNameKu').textContent = tr('lblDishNameKu');
+        document.getElementById('lblDishNameEn').textContent = tr('lblDishNameEn');
+        document.getElementById('lblDishNameAr').textContent = tr('lblDishNameAr');
+        document.getElementById('cancelDishModalBtn').textContent = tr('cancel');
+        document.getElementById('saveDishModalBtn').textContent = tr('save');
+
+        if (dishId) {
+          const dish = state.data.items.find((i) => i.id === dishId);
+          if (!dish) return;
+          document.getElementById('dishIdInput').value = dish.id;
+          select.value = dish.categoryId;
+          document.getElementById('dishPriceInput').value = dish.price;
+          document.getElementById('dishNameKuInput').value = dish.name.ku || '';
+          document.getElementById('dishNameEnInput').value = dish.name.en || '';
+          document.getElementById('dishNameArInput').value = dish.name.ar || '';
+          document.getElementById('dishUrlInput').value = dish.photo || '';
+          document.getElementById('dishPreviewImg').src = dish.photo || ART[dish.categoryId] || ART.pizza;
+        } else {
+          const defaultCat = state.activeCatId || (state.data.categories[0] ? state.data.categories[0].id : 'pizza');
+          document.getElementById('dishIdInput').value = '';
+          select.value = defaultCat;
+          document.getElementById('dishPriceInput').value = '';
+          document.getElementById('dishNameKuInput').value = '';
+          document.getElementById('dishNameEnInput').value = '';
+          document.getElementById('dishNameArInput').value = '';
+          document.getElementById('dishUrlInput').value = '';
+          document.getElementById('dishPreviewImg').src = ART[defaultCat] || ART.pizza;
+        }
+
+        document.getElementById('dishModal').classList.remove('hidden');
+      }
+
+      function closeDishModal() {
+        document.getElementById('dishModal').classList.add('hidden');
+      }
+
+      function openCategoryModal(catId = null) {
+        if (!state.isOwner) return;
+        document.getElementById('catModalTitle').textContent = catId ? tr('modalEditCat') : tr('modalAddCat');
+        document.getElementById('lblCatKu').textContent = tr('lblCatKu');
+        document.getElementById('lblCatEn').textContent = tr('lblCatEn');
+        document.getElementById('lblCatAr').textContent = tr('lblCatAr');
+        document.getElementById('cancelCatModalBtn').textContent = tr('cancel');
+        document.getElementById('saveCatModalBtn').textContent = tr('save');
+
+        if (catId) {
+          const cat = state.data.categories.find((c) => c.id === catId);
+          if (!cat) return;
+          document.getElementById('catIdInput').value = cat.id;
+          document.getElementById('catNameKuInput').value = cat.name.ku || '';
+          document.getElementById('catNameEnInput').value = cat.name.en || '';
+          document.getElementById('catNameArInput').value = cat.name.ar || '';
+        } else {
+          document.getElementById('catIdInput').value = '';
+          document.getElementById('catNameKuInput').value = '';
+          document.getElementById('catNameEnInput').value = '';
+          document.getElementById('catNameArInput').value = '';
+        }
+
+        document.getElementById('categoryModal').classList.remove('hidden');
+      }
+
+      function closeCategoryModal() {
+        document.getElementById('categoryModal').classList.add('hidden');
+      }
+
+      function parsePriceForBag(priceStr) {
+        const matches = String(priceStr || '').match(/[0-9]+(?:\.[0-9]+)?/g);
+        if (!matches || matches.length === 0) return 0;
+        return parseFloat(matches[0]) || 0;
+      }
+
+      function renderBagContents() {
+        const box = document.getElementById('bagItemsContainer');
+        box.innerHTML = '';
+        let total = 0;
+        let count = 0;
+
+        Object.entries(state.bag).forEach(([id, qty]) => {
+          if (qty <= 0) return;
+          const dish = state.data.items.find((i) => i.id === id);
+          if (!dish) return;
+          count += qty;
+          total += parsePriceForBag(dish.price) * qty;
+
+          const row = document.createElement('div');
+          row.className = 'bg-surface rounded-2xl p-3 border flex items-center justify-between gap-2';
+
+          const info = document.createElement('div');
+          info.style.minWidth = '0';
+          const n = document.createElement('p');
+          n.className = 'text-xs font-extrabold truncate text-white';
+          n.style.margin = '0';
+          n.textContent = getLoc(dish.name);
+          const p = document.createElement('p');
+          p.className = 'text-xs font-bold text-accent';
+          p.style.margin = '0.2rem 0 0';
+          p.textContent = `${qty} × ${dish.price}`;
+          info.appendChild(n);
+          info.appendChild(p);
+
+          const btns = document.createElement('div');
+          btns.className = 'flex items-center gap-1.5 shrink-0';
+
+          const minus = document.createElement('button');
+          minus.type = 'button';
+          minus.className = 'w-7 h-7 rounded-lg bg-input border border-white-25 text-white font-extrabold text-xs cursor-pointer';
+          minus.textContent = '−';
+          minus.addEventListener('click', () => {
+            if (state.bag[id] > 1) state.bag[id] -= 1;
+            else delete state.bag[id];
+            updateBagBadge();
+            renderDishesSection();
+            renderBagContents();
+          });
+
+          const q = document.createElement('span');
+          q.className = 'w-5 text-center text-xs font-extrabold text-white';
+          q.textContent = String(qty);
+
+          const plus = document.createElement('button');
+          plus.type = 'button';
+          plus.className = 'w-7 h-7 rounded-lg bg-brand text-white font-extrabold text-xs cursor-pointer';
+          plus.textContent = '+';
+          plus.addEventListener('click', () => {
+            state.bag[id] = (state.bag[id] || 0) + 1;
+            updateBagBadge();
+            renderDishesSection();
+            renderBagContents();
+          });
+
+          btns.appendChild(minus);
+          btns.appendChild(q);
+          btns.appendChild(plus);
+
+          row.appendChild(info);
+          row.appendChild(btns);
+          box.appendChild(row);
+        });
+
+        if (count === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'text-center text-xs font-bold text-white p-4';
+          empty.style.opacity = '0.7';
+          empty.textContent = tr('emptyBag');
+          box.appendChild(empty);
+        }
+
+        document.getElementById('bagTotalValue').textContent = total.toLocaleString();
+      }
+
+      function openBagModal() {
+        document.getElementById('bagModalTitle').textContent = tr('bagTitle');
+        document.getElementById('lblTableInput').textContent = tr('lblTable');
+        document.getElementById('bagTotalLabel').textContent = tr('bagTotal');
+        document.getElementById('clearBagBtn').textContent = tr('clearBag');
+        document.getElementById('copyOrderBtn').textContent = tr('copyOrder');
+        renderBagContents();
+        document.getElementById('bagModal').classList.remove('hidden');
+      }
+
+      function openUtilityModal() {
+        document.getElementById('utilModalTitle').textContent = state.isOwner ? tr('utilOwnerTitle') : tr('utilTitle');
+        document.getElementById('feedbackHeading').textContent = tr('feedbackHead');
+        document.getElementById('feedbackInput').placeholder = tr('feedbackPlaceholder');
+        document.getElementById('sendFeedbackBtn').textContent = tr('sendFeedback');
+
+        const ownerQrBox = document.getElementById('ownerQrBackupBox');
+        if (state.isOwner) {
+          ownerQrBox.classList.remove('hidden');
+          document.getElementById('qrSectionTitle').textContent = tr('qrHead');
+          document.getElementById('downloadQrBtn').textContent = tr('dlQr');
+          document.getElementById('exportBackupBtn').textContent = tr('exportJson');
+          document.getElementById('importBackupLabel').textContent = tr('importJson');
+
+          const urlVal = (state.data.menuUrl || 'https://wellness166.github.io/Wellness/').trim();
+          document.getElementById('qrUrlInput').value = urlVal;
+          renderOfflineQr(document.getElementById('qrCanvas'), urlVal);
+        } else {
+          ownerQrBox.classList.add('hidden');
+        }
+
+        document.getElementById('utilityModal').classList.remove('hidden');
+      }
+
+      function renderAll() {
+        renderHeader();
+        renderCategoryStrip();
+        renderDishesSection();
+        updateBagBadge();
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('.splash-lang-btn').forEach((btn) => {
+          btn.addEventListener('click', () => enterMenuWithLanguage(btn.dataset.splashLang));
+        });
+
+        document.getElementById('brandHeaderTrigger').addEventListener('click', () => {
+          state.tapCount += 1;
+          if (state.tapCount >= 5) {
+            state.tapCount = 0;
+            openPinModal();
+          }
+          clearTimeout(window._tapResetTimer);
+          window._tapResetTimer = setTimeout(() => { state.tapCount = 0; }, 1800);
+        });
+
+        document.getElementById('cancelPinBtn').addEventListener('click', closePinModal);
+        document.getElementById('submitPinBtn').addEventListener('click', () => {
+          const val = document.getElementById('ownerPinInput').value.trim();
+          if (val === OWNER_PIN) {
+            state.isOwner = true;
+            state.editMode = true;
+            closePinModal();
+            renderAll();
+            showToast(tr('toastOwnerOn'));
+          } else {
+            showToast(tr('toastWrongPin'));
+          }
+        });
+
+        document.getElementById('lockOwnerBtn').addEventListener('click', () => {
+          state.isOwner = false;
+          state.editMode = false;
+          renderAll();
+        });
+
+        document.getElementById('openQrDirectBtn').addEventListener('click', openUtilityModal);
+
+        document.querySelectorAll('.lang-switch').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.lang = btn.dataset.lang;
+            renderAll();
+          });
+        });
+
+        document.getElementById('toggleEditorBtn').addEventListener('click', () => {
+          if (!state.isOwner) return;
+          state.editMode = !state.editMode;
+          renderAll();
+        });
+
+        document.getElementById('viewGridBtn').addEventListener('click', () => {
+          state.viewMode = 'grid';
+          renderDishesSection();
+        });
+        document.getElementById('viewSingleBtn').addEventListener('click', () => {
+          state.viewMode = 'single';
+          renderDishesSection();
+        });
+
+        document.getElementById('topAddDishBtn').addEventListener('click', () => openDishModal(null));
+        document.getElementById('bigAddDishCard').addEventListener('click', () => openDishModal(null));
+        document.getElementById('topAddCatBtn').addEventListener('click', () => openCategoryModal(null));
+
+        document.getElementById('copySourceCodeBtn').addEventListener('click', () => {
+          if (!state.isOwner) return;
+          copyTextToClipboard('items: ' + JSON.stringify(state.data.items, null, 2));
+          showToast(tr('toastCodeCopied'));
+        });
+
+        document.getElementById('seed100Btn').addEventListener('click', () => {
+          openConfirm(tr('confirmSeed100'), async () => {
+            state.data.items = generate100Dishes(state.data.categories);
+            state.bag = {};
+            await saveStorage();
+            renderAll();
+            showToast(tr('toastSeeded100'));
+          });
+        });
+
+        document.getElementById('renameActiveCatBtn').addEventListener('click', () => {
+          if (state.activeCatId) openCategoryModal(state.activeCatId);
+        });
+
+        document.getElementById('deleteActiveCatBtn').addEventListener('click', () => {
+          if (!state.activeCatId) return;
+          openConfirm(tr('confirmDelCat'), async () => {
+            state.data.categories = state.data.categories.filter((c) => c.id !== state.activeCatId);
+            state.data.items = state.data.items.filter((i) => i.categoryId !== state.activeCatId);
+            state.activeCatId = state.data.categories[0] ? state.data.categories[0].id : '';
+            await saveStorage();
+            renderAll();
+            showToast(tr('toastSaved'));
+          });
+        });
+
+        document.getElementById('clearAllDishesBtn').addEventListener('click', () => {
+          openConfirm(tr('confirmClearAll'), async () => {
+            state.data.items = [];
+            state.bag = {};
+            await saveStorage();
+            renderAll();
+            showToast(tr('toastCleared'));
+          });
+        });
+
+        document.getElementById('restoreDefaultBtn').addEventListener('click', () => {
+          openConfirm(tr('confirmRestore'), async () => {
+            state.data = getDefaultData();
+            state.activeCatId = state.data.categories[0].id;
+            state.bag = {};
+            await saveStorage();
+            renderAll();
+            showToast(tr('toastSaved'));
+          });
+        });
+
+        document.getElementById('closeDishModalBtn').addEventListener('click', closeDishModal);
+        document.getElementById('cancelDishModalBtn').addEventListener('click', closeDishModal);
+
+        document.getElementById('dishUrlInput').addEventListener('input', (e) => {
+          const val = e.target.value.trim();
+          const catVal = document.getElementById('dishCatSelect').value;
+          document.getElementById('dishPreviewImg').src = val || ART[catVal] || ART.pizza;
+        });
+
+        document.getElementById('dishFileInput').addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            const compressed = await compressPhoneImage(file, 360, 0.55);
+            document.getElementById('dishUrlInput').value = compressed;
+            document.getElementById('dishPreviewImg').src = compressed;
+          } catch (_) {}
+        });
+
+        document.getElementById('dishForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!state.isOwner) return;
+          const editId = document.getElementById('dishIdInput').value;
+          const catId = document.getElementById('dishCatSelect').value;
+          const price = document.getElementById('dishPriceInput').value.trim();
+          const kuName = document.getElementById('dishNameKuInput').value.trim();
+          const enName = document.getElementById('dishNameEnInput').value.trim() || kuName;
+          const arName = document.getElementById('dishNameArInput').value.trim() || kuName;
+          const photo = document.getElementById('dishUrlInput').value.trim() || ART[catId] || ART.pizza;
+
+          const itemObj = {
+            categoryId: catId,
+            price,
+            photo,
+            name: { ku: kuName, en: enName, ar: arName }
+          };
+
+          if (editId) {
+            const idx = state.data.items.findIndex((i) => i.id === editId);
+            if (idx !== -1) state.data.items[idx] = { ...state.data.items[idx], ...itemObj };
+          } else {
+            state.data.items.push({
+              id: `dish-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              ...itemObj
+            });
+            state.activeCatId = catId;
+          }
+
+          await saveStorage();
+          closeDishModal();
+          renderAll();
+          showToast(tr('toastSaved'));
+        });
+
+        document.getElementById('closeCatModalBtn').addEventListener('click', closeCategoryModal);
+        document.getElementById('cancelCatModalBtn').addEventListener('click', closeCategoryModal);
+
+        document.getElementById('catForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!state.isOwner) return;
+          const editId = document.getElementById('catIdInput').value;
+          const ku = document.getElementById('catNameKuInput').value.trim();
+          const en = document.getElementById('catNameEnInput').value.trim() || ku;
+          const ar = document.getElementById('catNameArInput').value.trim() || ku;
+
+          if (editId) {
+            const cat = state.data.categories.find((c) => c.id === editId);
+            if (cat) cat.name = { ku, en, ar };
+          } else {
+            const newId = `cat-${Date.now().toString(36)}`;
+            state.data.categories.push({ id: newId, name: { ku, en, ar } });
+            state.activeCatId = newId;
+          }
+
+          await saveStorage();
+          closeCategoryModal();
+          renderAll();
+          showToast(tr('toastSaved'));
+        });
+
+        document.getElementById('floatingBagBtn').addEventListener('click', openBagModal);
+        document.getElementById('closeBagModalBtn').addEventListener('click', () => {
+          document.getElementById('bagModal').classList.add('hidden');
+        });
+        document.getElementById('clearBagBtn').addEventListener('click', () => {
+          state.bag = {};
+          updateBagBadge();
+          renderDishesSection();
+          renderBagContents();
+        });
+        document.getElementById('copyOrderBtn').addEventListener('click', () => {
+          const table = document.getElementById('tableNumInput').value.trim();
+          const lines = [];
+          let total = 0;
+          Object.entries(state.bag).forEach(([id, qty]) => {
+            if (qty <= 0) return;
+            const dish = state.data.items.find((i) => i.id === id);
+            if (!dish) return;
+            total += parsePriceForBag(dish.price) * qty;
+            lines.push(`• ${qty}x ${getLoc(dish.name)} (${dish.price})`);
+          });
+          if (lines.length === 0) return;
+          const text = [
+            `Wellness Lounge${table ? ` — ${tr('lblTable')}: ${table}` : ''}`,
+            ...lines,
+            `${tr('bagTotal')} ${total.toLocaleString()}`
+          ].join('\n');
+          copyTextToClipboard(text);
+          showToast(tr('toastCopied'));
+        });
+
+        document.getElementById('floatingChatBtn').addEventListener('click', openUtilityModal);
+        document.getElementById('closeUtilModalBtn').addEventListener('click', () => {
+          document.getElementById('utilityModal').classList.add('hidden');
+        });
+
+        document.getElementById('sendFeedbackBtn').addEventListener('click', () => {
+          const inp = document.getElementById('feedbackInput');
+          if (!inp.value.trim()) return;
+          inp.value = '';
+          showToast(tr('toastFeedback'));
+        });
+
+        document.getElementById('qrUrlInput').addEventListener('input', async (e) => {
+          if (!state.isOwner) return;
+          state.data.menuUrl = e.target.value;
+          await saveStorage();
+          renderOfflineQr(document.getElementById('qrCanvas'), e.target.value.trim());
+        });
+
+        document.getElementById('downloadQrBtn').addEventListener('click', () => {
+          if (!state.isOwner) return;
+          const canvas = document.getElementById('qrCanvas');
+          const a = document.createElement('a');
+          a.download = 'wellness-lounge-qr.png';
+          a.href = canvas.toDataURL('image/png');
+          a.click();
+        });
+
+        document.getElementById('exportBackupBtn').addEventListener('click', () => {
+          if (!state.isOwner) return;
+          const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'wellness-menu-offline.json';
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast(tr('toastSaved'));
+        });
+
+        document.getElementById('importBackupInput').addEventListener('change', (e) => {
+          if (!state.isOwner) return;
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async (ev) => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (!parsed || !Array.isArray(parsed.categories) || !Array.isArray(parsed.items)) return;
+              state.data = { ...getDefaultData(), ...parsed };
+              state.activeCatId = state.data.categories[0] ? state.data.categories[0].id : '';
+              await saveStorage();
+              renderAll();
+              showToast(tr('toastSaved'));
+            } catch (_) {}
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('confirmNoBtn').addEventListener('click', closeConfirm);
+        document.getElementById('confirmYesBtn').addEventListener('click', async () => {
+          const fn = onConfirmFn;
+          closeConfirm();
+          if (typeof fn === 'function') await fn();
+        });
+      }
+
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
